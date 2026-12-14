@@ -9,6 +9,19 @@ A small Python calculator used to demonstrate an automated quality-check pipelin
 - Includes unit tests for the calculation functions.
 - Runs linting and tests on pushes and pull requests targeting `main`.
 
+## CI pipeline
+
+```mermaid
+flowchart TD
+    A[Push or pull request to main] --> B[GitHub Actions]
+    B --> C[Set up Python]
+    C --> D[Flake8]
+    D --> E[pytest]
+    E --> F{Checks pass?}
+    F -->|Yes| G[Green check]
+    F -->|No| H[Fail the workflow]
+```
+
 ## Repository layout
 
 ```text
